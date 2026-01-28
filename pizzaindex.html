@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Order Pizza</title>
+
+    <style>
+
+    table, th, td {
+  border: 1px solid black;
+}
+    </style>
+</head>
+
+<body>
+
+    <h1> Pizza Ordering Form </h1>
+
+   <form id="order_form">
+    <h2> Contact Information </h2>
+    <label for="name"> Name</label>
+    <input type="text" id="name" name="name" required><br>
+    <label for="phone"> Phone</label>
+    <input type="text" id="phone" name="phone" required><br>
+    <label for="email"> Email</label>
+    <input type="email" id="email" name="email" required><br>
+
+    <h2>Pizza Size</h2>
+    <select id="pizza_size" name="pizza_size" required>
+        <option value="">-- Please select --</option>
+        <option value="small"> Micro </option>
+        <option value="small"> Small </option>
+        <option value="medium"> Medium </option>
+        <option value="large"> Large </option>
+        <option value="large"> Gargantuan </option>
+        </select><br>
+
+    <h2>Select Sauce</h2>
+    <input type="radio" id="buffalo" name="select_sauce" value="buffalo" required>
+    <label for="buffalo"> Buffalo </label>
+    <input type="radio" id="bbq" name="select_sauce" value="bbq">
+    <label for="bbq"> BBQ </label>
+    <input type="radio" id="marinara" name="select_sauce" value="marinara">
+    <label for="marinara"> Marinara </label><br>
+
+    
+    <h2>Select Toppings</h2>
+    <input type="checkbox" id="pepperoni" name="select_toppings" value="pepperoni" >
+    <label for="pepperoni"> Pepperoni </label>
+    <input type="checkbox" id="mushroom" name="select_toppings" value="mushroom">
+    <label for="mushroom"> Mushroom </label>
+    <input type="checkbox" id="sausage" name="select_toppings" value="sausage">
+    <label for="sausage"> Sausage </label><br>
+    <input type="checkbox" id="pineapple" name="select_toppings" value="pineapple">
+    <label for="pineapple"> Pineapple </label><br>
+    <input type="checkbox" id="veggies" name="select_toppings" value="veggies">
+    <label for="veggies"> Veggies </label><br>
+    <input type="checkbox" id="extra_cheese" name="select_toppings" value="extra_cheese">
+    <label for="extra_cheese"> Extra Cheese </label><br>
+
+
+    <h2>Special Instructions</h2>
+    <textarea id="special_instructions" name="special_instructions" placeholder="Special Instructions"></textarea><br>
+    <input type="submit" value="Submit Order">
+    <br>
+
+    
+   </form>
+
+   <h2> My Favorite Games</h2>
+   <table>
+    <tr>
+        <th> Developer </th>
+        <th> Title </th>
+        <th> Year </th>
+    </tr>
+    <tr>
+        <td> Obsidian </td>
+        <td> Fallout New Vegas</td>
+        <td> 2010 </td>
+    </tr>
+    <tr>
+        <td> Larian </td>
+        <td> Baldurs Gate 3 </td>
+        <td> 2023 </td>
+    </tr>
+     <tr>
+        <td> Ludeon </td>
+        <td> Rimworld </td>
+        <td> 2013  </td>
+    </tr>
+    <tr>
+        <th rowspan="2"> Paradox Studio</th>
+        <td> Crusader Kings 3 </td>
+        <td> 2020 </td>
+    </tr>
+    <tr>
+        <td> Stellaris </td>
+        <td> 2016 </td>
+    </tr>
+    <tr>
+        <td colspan="3"> Count: 5</td>
+    </tr>
+
+   </table>
+
+
+
+   <script>
+
+    document.getElementById('order_form').addEventListener('submit', function(event) {
+        const checkedCount = document.querySelectorAll('input[type="checkbox"]:checked').length;
+        if(checkedCount === 0) {
+            alert('Please select at least one topping.');
+            event.preventDefault();
+        }
+    });
+
+
+   </script>
+</body>
+
+
+
+</html>
